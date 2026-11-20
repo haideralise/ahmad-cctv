@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0B1D33" />
+  <meta name="theme-color" content="#060F1C" />
 
   <!-- Google Search Console ownership proof — do not remove; Google re-checks this periodically -->
   <meta name="google-site-verification" content="4YpNjgcwyqyhPOnxSh9Qs2IVtgPucunQ4aDT8jVWnXM" />
@@ -21,18 +21,20 @@
   <meta property="og:description" content="Faisalabad CCTV specialists. Genuine Hikvision, Dahua and Uniview cameras, professional installation and mobile remote viewing. Call +92 308 7800189." />
   <meta property="og:url" content="https://ahmad-cctv.vercel.app/" />
   <meta property="og:locale" content="en_PK" />
+  <meta property="og:image" content="https://ahmad-cctv.vercel.app/img/hero-cctv.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="CCTV Camera Sales &amp; Installation in Faisalabad" />
   <meta name="twitter:description" content="Ahmad CCTV Solutions — Faisalabad CCTV sales, installation and support. Call +92 308 7800189." />
+  <meta name="twitter:image" content="https://ahmad-cctv.vercel.app/img/hero-cctv.jpg" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1D33'/%3E%3Cpath d='M6 12h13l4 3-4 3H6z' fill='%23D4A64A'/%3E%3Crect x='11' y='18' width='2' height='7' fill='%23D4A64A'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060F1C'/%3E%3Cpath d='M6 12h13l4 3-4 3H6z' fill='%23E3B85A'/%3E%3Crect x='11' y='18' width='2' height='7' fill='%23E3B85A'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Assets are cached for a year (vercel.json). BUMP ?v= ON EVERY css/js EDIT
        or returning visitors keep the stale file. -->
-  <link rel="stylesheet" href="css/style.css?v=1" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
   <script>document.documentElement.classList.remove("no-js");</script>
 
   <script type="application/ld+json">
@@ -41,6 +43,7 @@
     "@type": "LocalBusiness",
     "name": "Ahmad CCTV Solutions",
     "description": "CCTV camera sales, professional installation, DVR/NVR setup, maintenance and commercial security projects in Faisalabad, Pakistan.",
+    "image": "https://ahmad-cctv.vercel.app/img/hero-cctv.jpg",
     "founder": { "@type": "Person", "name": "Engineer Ahmad Hassan" },
     "telephone": "+923087800189",
     "areaServed": "Faisalabad, Punjab, Pakistan",
@@ -63,6 +66,9 @@
 <body>
 
 <a class="skip-link" href="#hero">Skip to main content</a>
+
+<!-- Scroll progress -->
+<div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
 
 <!-- 1. TOP BAR -->
 <div class="topbar">
@@ -94,7 +100,8 @@
     <nav class="nav" id="primary-nav" aria-label="Primary">
       <ul class="nav__list">
         <li><a href="#services">Services</a></li>
-        <li><a href="#brands">Brands</a></li>
+        <li><a href="#cameras">Cameras</a></li>
+        <li><a href="#gallery">Our Work</a></li>
         <li><a href="#why">Why Us</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -116,10 +123,18 @@
 
 <!-- 3. HERO -->
 <section class="hero" id="hero">
+  <img class="hero__bg" src="img/hero-cctv.jpg" alt="" aria-hidden="true" width="1400" height="934" fetchpriority="high" />
+  <div class="hero__veil" aria-hidden="true"></div>
+  <div class="hero__glow hero__glow--a" aria-hidden="true"></div>
+  <div class="hero__glow hero__glow--b" aria-hidden="true"></div>
+
   <div class="container hero__grid">
     <div class="hero__copy">
-      <p class="eyebrow reveal">Faisalabad’s Trusted Surveillance Specialists</p>
-      <h1 class="reveal">Protect What Matters Most With Smart Surveillance</h1>
+      <p class="hero__status reveal">
+        <span class="live-dot" aria-hidden="true"></span>
+        Live in Faisalabad · Free site survey this week
+      </p>
+      <h1 class="reveal">Protect What Matters Most With <span class="grad-text">Smart Surveillance</span></h1>
       <p class="hero__lead reveal">
         From a single shop camera to a full commercial network — Ahmad CCTV Solutions supplies
         100% genuine cameras and installs them properly, the first time. Watch your home,
@@ -127,11 +142,11 @@
       </p>
 
       <div class="hero__actions reveal">
-        <a class="btn btn--gold btn--lg" href="tel:+923087800189">
+        <a class="btn btn--gold btn--lg btn--glow" href="tel:+923087800189">
           <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5c0-1 1-2 2-2h2l2 5-2 1a12 12 0 0 0 5 5l1-2 5 2v2c0 1-1 2-2 2A16 16 0 0 1 4 5z"/></svg>
           Call +92 308 7800189
         </a>
-        <a class="btn btn--whatsapp btn--lg" href="https://wa.me/923087800189" target="_blank" rel="noopener">
+        <a class="btn btn--ghost btn--lg" href="https://wa.me/923087800189" target="_blank" rel="noopener">
           <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/></svg>
           WhatsApp Us
         </a>
@@ -155,23 +170,47 @@
           <span class="feed__time" id="feedClock">00:00:00</span>
         </div>
         <div class="feed__screen">
-          <div class="feed__scan"></div>
+          <img class="feed__img" src="img/feed-cameras.jpg" alt="" width="1000" height="666" />
+          <div class="feed__grade"></div>
           <div class="feed__grid"></div>
+          <div class="feed__scan"></div>
+          <div class="feed__sweep"></div>
+          <span class="feed__corner feed__corner--tl"></span>
+          <span class="feed__corner feed__corner--tr"></span>
+          <span class="feed__corner feed__corner--bl"></span>
+          <span class="feed__corner feed__corner--br"></span>
           <div class="feed__box feed__box--a"><span>MOTION</span></div>
           <div class="feed__box feed__box--b"><span>TRACKING</span></div>
-          <div class="feed__sweep"></div>
+          <div class="feed__hud">
+            <span>1080P</span><span>F/1.6</span><span>IR ON</span>
+          </div>
         </div>
         <div class="feed__foot">
           <span>1080p · H.265+</span><span>NVR 8-CH</span><span>MOBILE VIEW ON</span>
         </div>
       </div>
+
       <div class="feed__thumbs">
-        <div class="thumb"><span>CAM 02</span></div>
-        <div class="thumb"><span>CAM 03</span></div>
-        <div class="thumb"><span>CAM 04</span></div>
+        <div class="thumb">
+          <img src="img/gal-pole.jpg" alt="" width="1100" height="734" loading="lazy" />
+          <span>CAM 02</span>
+        </div>
+        <div class="thumb">
+          <img src="img/type-dome.jpg" alt="" width="900" height="675" loading="lazy" />
+          <span>CAM 03</span>
+        </div>
+        <div class="thumb">
+          <img src="img/gal-indoor.jpg" alt="" width="675" height="900" loading="lazy" />
+          <span>CAM 04</span>
+        </div>
       </div>
     </div>
   </div>
+
+  <a class="hero__scroll" href="#services" aria-label="Scroll to services">
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+    Scroll
+  </a>
 </section>
 
 <!-- 4. STATS BAND -->
@@ -189,12 +228,13 @@
   <div class="container">
     <header class="section__head reveal">
       <p class="eyebrow">Our Services</p>
-      <h2>Complete Security, Start to Finish</h2>
+      <h2>Complete Security, <span class="grad-text">Start to Finish</span></h2>
       <p class="section__sub">Everything you need from one team in Faisalabad — hardware, installation, configuration and long-term support.</p>
     </header>
 
     <div class="cards">
       <article class="card reveal">
+        <span class="card__num" aria-hidden="true">01</span>
         <span class="card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M3 8h11l4 3-4 3H3z"/><rect x="7" y="14" width="2" height="7" rx="1"/></svg>
         </span>
@@ -203,6 +243,7 @@
       </article>
 
       <article class="card reveal">
+        <span class="card__num" aria-hidden="true">02</span>
         <span class="card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M14 3l7 7-3 3-7-7z"/><path d="M11 6L3 14v7h7l8-8"/></svg>
         </span>
@@ -211,6 +252,7 @@
       </article>
 
       <article class="card reveal">
+        <span class="card__num" aria-hidden="true">03</span>
         <span class="card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
         </span>
@@ -219,6 +261,7 @@
       </article>
 
       <article class="card reveal">
+        <span class="card__num" aria-hidden="true">04</span>
         <span class="card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><circle cx="7" cy="12" r="1.4"/><path d="M11 12h7"/></svg>
         </span>
@@ -227,6 +270,7 @@
       </article>
 
       <article class="card reveal">
+        <span class="card__num" aria-hidden="true">05</span>
         <span class="card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.2"/></svg>
         </span>
@@ -235,6 +279,7 @@
       </article>
 
       <article class="card reveal">
+        <span class="card__num" aria-hidden="true">06</span>
         <span class="card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M3 21V9l6-4 6 4v12"/><path d="M15 21V13h6v8"/><path d="M7 13h2M7 17h2"/></svg>
         </span>
@@ -245,27 +290,146 @@
   </div>
 </section>
 
-<!-- 6. BRANDS STRIP -->
+<!-- 6. CAMERA RANGE -->
+<section class="section section--dark cameras" id="cameras">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow">The Hardware</p>
+      <h2>Cameras We <span class="grad-text">Design With</span></h2>
+      <p class="section__sub">We match the camera to the job — not the other way around. Every unit is genuine, boxed and warranty-backed.</p>
+    </header>
+
+    <div class="cam-grid">
+      <article class="cam reveal">
+        <figure class="cam__media">
+          <img src="img/type-dome.jpg" alt="White dome CCTV camera mounted on an exterior wall" width="900" height="675" loading="lazy" />
+          <figcaption class="cam__tag">Best seller</figcaption>
+        </figure>
+        <div class="cam__body">
+          <h3>Dome Cameras</h3>
+          <p>Discreet, tamper-resistant and perfect for shops, corridors and reception areas.</p>
+          <ul class="cam__specs"><li>2–8 MP</li><li>Indoor / outdoor</li><li>IR night vision</li></ul>
+        </div>
+      </article>
+
+      <article class="cam reveal">
+        <figure class="cam__media">
+          <img src="img/type-bullet.jpg" alt="Bullet CCTV camera mounted on a white brick corner" width="900" height="600" loading="lazy" />
+        </figure>
+        <div class="cam__body">
+          <h3>Bullet Cameras</h3>
+          <p>Long-range clarity for gates, driveways, boundary walls and industrial yards.</p>
+          <ul class="cam__specs"><li>40–80 m IR</li><li>IP66 weatherproof</li><li>Audio optional</li></ul>
+        </div>
+      </article>
+
+      <article class="cam reveal">
+        <figure class="cam__media">
+          <img src="img/hero-cctv.jpg" alt="PTZ dome security camera with a motorised zoom lens" width="1400" height="934" loading="lazy" />
+        </figure>
+        <div class="cam__body">
+          <h3>PTZ Cameras</h3>
+          <p>Pan, tilt and zoom coverage that replaces several fixed cameras with one.</p>
+          <ul class="cam__specs"><li>360° pan</li><li>Auto-tracking</li><li>4×–25× zoom</li></ul>
+        </div>
+      </article>
+
+      <article class="cam reveal">
+        <figure class="cam__media">
+          <img src="img/type-outdoor.jpg" alt="Outdoor security camera bracket-mounted beside garden trees" width="600" height="900" loading="lazy" />
+        </figure>
+        <div class="cam__body">
+          <h3>Wi-Fi &amp; Outdoor</h3>
+          <p>Quick-fit wireless cameras for homes and small offices — app-connected in minutes.</p>
+          <ul class="cam__specs"><li>Wireless setup</li><li>Two-way audio</li><li>Cloud + SD card</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. BRANDS STRIP -->
 <section class="brands" id="brands">
   <div class="container">
     <p class="brands__label reveal">Authorised, genuine products from the brands you trust</p>
-    <ul class="brands__list reveal">
-      <li>Hikvision</li>
-      <li>Dahua</li>
-      <li>Uniview</li>
-      <li>Ezviz</li>
-      <li>TP-Link</li>
-      <li>Imou</li>
+  </div>
+  <div class="marquee" aria-label="Brands we supply and install">
+    <ul class="marquee__track">
+      <li>Hikvision</li><li>Dahua</li><li>Uniview</li><li>Ezviz</li><li>TP-Link</li><li>Imou</li>
+      <li>Hikvision</li><li>Dahua</li><li>Uniview</li><li>Ezviz</li><li>TP-Link</li><li>Imou</li>
     </ul>
   </div>
 </section>
 
-<!-- 7. WHY CHOOSE US -->
+<!-- 8. GALLERY -->
+<section class="section" id="gallery">
+  <div class="container">
+    <header class="section__head section__head--split reveal">
+      <div>
+        <p class="eyebrow">On Site</p>
+        <h2>Installations From <span class="grad-text">The Field</span></h2>
+      </div>
+      <p class="section__sub">Real camera work across Faisalabad — homes, shops, offices and commercial perimeters. Tap any photo to view it larger.</p>
+    </header>
+
+    <div class="gallery">
+      <button class="shot shot--wide reveal" type="button"
+              data-src="img/gal-perimeter.jpg"
+              data-caption="Commercial perimeter — twin bullet cameras with weatherproof junction boxes.">
+        <img src="img/gal-perimeter.jpg" alt="Two bullet CCTV cameras on a grey perimeter wall with neat cable routing" width="1000" height="667" loading="lazy" />
+        <span class="shot__meta"><strong>Commercial perimeter</strong><em>4-camera perimeter array</em></span>
+        <span class="shot__plus" aria-hidden="true"></span>
+      </button>
+
+      <button class="shot reveal" type="button"
+              data-src="img/gal-pole.jpg"
+              data-caption="Pole-mounted coverage over an open yard, with a clear view of the skyline.">
+        <img src="img/gal-pole.jpg" alt="Two security cameras mounted on a pole against a clear blue sky" width="1100" height="734" loading="lazy" />
+        <span class="shot__meta"><strong>Pole coverage</strong><em>Open-yard sightlines</em></span>
+        <span class="shot__plus" aria-hidden="true"></span>
+      </button>
+
+      <button class="shot shot--tall reveal" type="button"
+              data-src="img/gal-facade.jpg"
+              data-caption="High-rise facade installation — a single camera covering the full entrance approach.">
+        <img src="img/gal-facade.jpg" alt="Security camera on the facade of a modern high-rise building" width="648" height="900" loading="lazy" />
+        <span class="shot__meta"><strong>High-rise facade</strong><em>Entrance approach</em></span>
+        <span class="shot__plus" aria-hidden="true"></span>
+      </button>
+
+      <button class="shot reveal" type="button"
+              data-src="img/gal-shopfront.jpg"
+              data-caption="Shopfront and delivery bay — caged camera housing for a high-risk loading area.">
+        <img src="img/gal-shopfront.jpg" alt="Caged CCTV camera on a brick wall above a shopping precinct sign" width="669" height="900" loading="lazy" />
+        <span class="shot__meta"><strong>Shopfront &amp; bay</strong><em>High-risk loading area</em></span>
+        <span class="shot__plus" aria-hidden="true"></span>
+      </button>
+
+      <button class="shot reveal" type="button"
+              data-src="img/gal-office.jpg"
+              data-caption="Office entry zones — two cameras covering the stairwell and the front approach.">
+        <img src="img/gal-office.jpg" alt="Two CCTV cameras mounted on the concrete exterior of an office building" width="667" height="1000" loading="lazy" />
+        <span class="shot__meta"><strong>Office entry</strong><em>Stairwell + approach</em></span>
+        <span class="shot__plus" aria-hidden="true"></span>
+      </button>
+
+      <button class="shot reveal" type="button"
+              data-src="img/gal-indoor.jpg"
+              data-caption="Indoor ceiling camera — tidy surface mount with no visible cabling.">
+        <img src="img/gal-indoor.jpg" alt="Indoor bullet camera mounted on a suspended ceiling" width="675" height="900" loading="lazy" />
+        <span class="shot__meta"><strong>Indoor ceiling</strong><em>Cable-free surface mount</em></span>
+        <span class="shot__plus" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 9. WHY CHOOSE US -->
 <section class="section section--alt" id="why">
   <div class="container why__grid">
     <div class="reveal">
       <p class="eyebrow">Why Choose Us</p>
-      <h2>Faisalabad Trusts Us For a Reason</h2>
+      <h2>Faisalabad Trusts Us <span class="grad-text">For a Reason</span></h2>
       <p class="section__sub">No shortcuts, no fake stock, no disappearing after payment. Here is what you get every time.</p>
       <ul class="checklist">
         <li>100% original cameras with manufacturer warranty — never refurbished</li>
@@ -279,6 +443,10 @@
     </div>
 
     <div class="process reveal">
+      <figure class="process__photo">
+        <img src="img/gal-office.jpg" alt="Technician-installed cameras on an office exterior wall" width="667" height="1000" loading="lazy" />
+        <figcaption><span class="live-dot" aria-hidden="true"></span> On site · Faisalabad</figcaption>
+      </figure>
       <h3 class="process__title">Plan → Install → Support</h3>
       <ol class="process__list">
         <li>
@@ -308,7 +476,7 @@
   </div>
 </section>
 
-<!-- 8. ABOUT OWNER -->
+<!-- 10. ABOUT OWNER -->
 <section class="section" id="about">
   <div class="container about__grid">
     <div class="owner reveal">
@@ -348,15 +516,17 @@
   </div>
 </section>
 
-<!-- 9. FINAL CTA -->
+<!-- 11. FINAL CTA -->
 <section class="cta" id="contact">
+  <img class="cta__bg" src="img/gal-pole.jpg" alt="" aria-hidden="true" width="1100" height="734" loading="lazy" />
+  <div class="cta__veil" aria-hidden="true"></div>
   <div class="container cta__inner">
     <p class="eyebrow eyebrow--light reveal">Ready When You Are</p>
     <h2 class="reveal">Let’s Secure Your Property Today</h2>
     <p class="cta__sub reveal">Free survey across Faisalabad. Genuine products. Installation often completed the same day.</p>
     <a class="cta__phone reveal" href="tel:+923087800189">+92 308 7800189</a>
     <div class="cta__actions reveal">
-      <a class="btn btn--gold btn--lg" href="tel:+923087800189">Call Now</a>
+      <a class="btn btn--gold btn--lg btn--glow" href="tel:+923087800189">Call Now</a>
       <a class="btn btn--whatsapp btn--lg" href="https://wa.me/923087800189" target="_blank" rel="noopener">Chat on WhatsApp</a>
     </div>
     <p class="cta__hours reveal">Mon–Sat, 9:00 AM – 8:00 PM · Sunday emergency by call</p>
@@ -365,7 +535,7 @@
 
 </main>
 
-<!-- 10. FOOTER -->
+<!-- 12. FOOTER -->
 <footer class="footer">
   <div class="container footer__grid">
     <div>
@@ -400,7 +570,8 @@
       <h3 class="footer__h3--spaced">Services</h3>
       <ul class="footer__list">
         <li><a href="#services">Sales &amp; Installation</a></li>
-        <li><a href="#services">DVR / NVR &amp; Remote Viewing</a></li>
+        <li><a href="#cameras">Camera Range</a></li>
+        <li><a href="#gallery">Recent Installations</a></li>
         <li><a href="#services">Maintenance &amp; Commercial Projects</a></li>
       </ul>
     </div>
@@ -408,11 +579,11 @@
 
   <div class="container footer__bottom">
     <p>&copy; <span id="year">2026</span> Ahmad CCTV Solutions, Faisalabad. All rights reserved.</p>
-    <p>Hikvision · Dahua · Uniview · Ezviz · TP-Link · Imou</p>
+    <p>Hikvision · Dahua · Uniview · Ezviz · TP-Link · Imou · <span class="footer__credit">Site photography via Unsplash &amp; Pexels</span></p>
   </div>
 </footer>
 
-<!-- 11. MOBILE BOTTOM BAR -->
+<!-- 13. MOBILE BOTTOM BAR -->
 <div class="mobilebar" aria-label="Quick contact">
   <a class="mobilebar__btn mobilebar__btn--call" href="tel:+923087800189">
     <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5c0-1 1-2 2-2h2l2 5-2 1a12 12 0 0 0 5 5l1-2 5 2v2c0 1-1 2-2 2A16 16 0 0 1 4 5z"/></svg>
@@ -424,6 +595,26 @@
   </a>
 </div>
 
-<script src="js/main.js?v=1" defer></script>
+<!-- 14. LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Installation photo viewer" hidden>
+  <button class="lightbox__btn lightbox__close" id="lightboxClose" type="button" aria-label="Close photo viewer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="lightbox__btn lightbox__prev" id="lightboxPrev" type="button" aria-label="Previous photo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="lightbox__btn lightbox__next" id="lightboxNext" type="button" aria-label="Next photo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <figure class="lightbox__figure">
+    <img id="lightboxImg" src="" alt="" />
+    <figcaption>
+      <span id="lightboxCap"></span>
+      <em id="lightboxCount"></em>
+    </figcaption>
+  </figure>
+</div>
+
+<script src="js/main.js?v=2" defer></script>
 </body>
 </html>

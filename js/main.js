@@ -1,6 +1,7 @@
 /* ==========================================================================
    Ahmad CCTV Solutions — main.js
-   Mobile nav, scroll reveal, header shadow, stat counters, feed clock.
+   Mobile nav, scroll progress, scroll reveal, counters, feed clock,
+   hero spotlight and the installation gallery lightbox.
    No dependencies.
    ========================================================================== */
 (function () {
@@ -56,15 +57,31 @@
     });
   }
 
-  /* ---------- 2. Header shadow once scrolled ---------- */
+  /* ---------- 2. Header shadow + scroll progress ---------- */
   var header = document.getElementById('header');
-  if (header) {
-    var onScroll = function () {
-      header.classList.toggle('is-stuck', window.scrollY > 8);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+  var progressBar = document.getElementById('progressBar');
+  var ticking = false;
+
+  function onScrollFrame() {
+    ticking = false;
+    if (header) header.classList.toggle('is-stuck', window.scrollY > 8);
+
+    if (progressBar) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      progressBar.style.transform = 'scaleX(' + ratio + ')';
+    }
   }
+
+  function requestScrollFrame() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(onScrollFrame);
+  }
+
+  window.addEventListener('scroll', requestScrollFrame, { passive: true });
+  window.addEventListener('resize', requestScrollFrame);
+  onScrollFrame();
 
   /* ---------- 3. Reveal on scroll (respects reduced motion) ---------- */
   var revealItems = document.querySelectorAll('.reveal');
@@ -108,7 +125,7 @@
       return;
     }
 
-    var duration = 1400;
+    var duration = 1500;
     var start = null;
 
     function step(timestamp) {
@@ -153,6 +170,106 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
-  /* ---------- 7. Progressive enhancement flag ---------- */
+  /* ---------- 7. Hero spotlight follows the pointer ---------- */
+  var hero = document.getElementById('hero');
+  if (hero && window.matchMedia('(pointer: fine)').matches && !prefersReducedMotion) {
+    hero.addEventListener('pointermove', function (e) {
+      var rect = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + '%');
+      hero.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100).toFixed(1) + '%');
+    }, { passive: true });
+  }
+
+  /* ---------- 8. Installation gallery lightbox ---------- */
+  var lightbox = document.getElementById('lightbox');
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  var lbImg = document.getElementById('lightboxImg');
+  var lbCap = document.getElementById('lightboxCap');
+  var lbCount = document.getElementById('lightboxCount');
+  var lbClose = document.getElementById('lightboxClose');
+  var lbPrev = document.getElementById('lightboxPrev');
+  var lbNext = document.getElementById('lightboxNext');
+  var lastFocused = null;
+  var current = 0;
+
+  function renderSlide(index) {
+    var shot = shots[index];
+    if (!shot || !lbImg) return;
+    var img = shot.querySelector('img');
+    lbImg.src = shot.getAttribute('data-src');
+    lbImg.alt = img ? img.alt : '';
+    if (lbCap) lbCap.textContent = shot.getAttribute('data-caption') || '';
+    if (lbCount) lbCount.textContent = (index + 1) + ' / ' + shots.length;
+    current = index;
+  }
+
+  function openLightbox(index) {
+    if (!lightbox) return;
+    lastFocused = document.activeElement;
+    renderSlide(index);
+    lightbox.hidden = false;
+    // Force a frame so the opacity transition runs
+    void lightbox.offsetWidth;
+    lightbox.classList.add('is-open');
+    document.body.classList.add('lightbox-open');
+    if (lbClose) lbClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.classList.remove('is-open');
+    document.body.classList.remove('lightbox-open');
+
+    var finish = function () {
+      // Ignore a stale timer if the viewer was reopened in the meantime
+      if (lightbox.classList.contains('is-open')) return;
+      lightbox.hidden = true;
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    };
+
+    if (prefersReducedMotion) finish();
+    else setTimeout(finish, 320);
+  }
+
+  function stepSlide(dir) {
+    var next = (current + dir + shots.length) % shots.length;
+    renderSlide(next);
+  }
+
+  if (lightbox && shots.length && lbImg) {
+    shots.forEach(function (shot, i) {
+      shot.addEventListener('click', function () { openLightbox(i); });
+    });
+
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    if (lbPrev) lbPrev.addEventListener('click', function () { stepSlide(-1); });
+    if (lbNext) lbNext.addEventListener('click', function () { stepSlide(1); });
+
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (lightbox.hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') stepSlide(-1);
+      else if (e.key === 'ArrowRight') stepSlide(1);
+      else if (e.key === 'Tab') {
+        // Keep keyboard focus inside the viewer
+        var focusables = [lbClose, lbPrev, lbNext].filter(Boolean);
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  /* ---------- 9. Progressive enhancement flag ---------- */
   document.documentElement.classList.remove('no-js');
 })();
