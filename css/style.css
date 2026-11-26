@@ -1534,12 +1534,24 @@ p  { margin: 0 0 1rem; }
 @media (max-width: 768px) {
   .hamburger { display: block; }
 
+  /* backdrop-filter makes .header the containing block for the fixed nav,
+     which collapsed the menu to zero height and caused sideways overflow */
+  .header,
+  .header.is-stuck {
+    background: rgba(6, 15, 28, .98);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* lift the open menu above the fixed mobile contact bar */
+  body.nav-open .header { z-index: 120; }
+
   .nav {
     position: fixed;
     inset: calc(var(--header-h) + 1px) 0 0 0;
     display: block;
     background: var(--navy-800);
-    padding: 1.4rem 22px 2.5rem;
+    padding: 1.4rem 22px calc(2.5rem + 76px + env(safe-area-inset-bottom));
     overflow-y: auto;
     transform: translateX(100%);
     visibility: hidden;
